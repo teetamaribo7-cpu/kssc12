@@ -34,7 +34,7 @@ label{font-weight:600;font-size:14px;color:var(--navy2)}
 .flag{background:#fdecea;border-left:4px solid var(--bad);padding:6px 10px;border-radius:8px;font-size:14px;margin-top:6px}
 .bar{height:8px;background:#e6ebf5;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
 .pill{display:inline-block;background:#e6ebf5;color:var(--navy);border-radius:20px;padding:2px 10px;font-size:13px;margin:2px}
-.hero{text-align:center;padding:18px 10px}.hero img{width:120px;height:120px}
+.hero{text-align:center;padding:18px 10px}.hero img{width:200px;max-width:70%;height:auto}
 .credit{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
 .big{font-size:40px;font-weight:800;color:var(--navy);text-align:center}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;max-width:90%}
@@ -50,7 +50,7 @@ table.lb{width:100%;border-collapse:collapse;font-size:14px}table.lb th,table.lb
 .flash{min-height:220px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;border:2px solid var(--gold)}
 .badge{display:inline-block;background:#fff8e1;border:1px solid var(--gold);border-radius:20px;padding:4px 10px;margin:3px;font-size:14px}
 .cert{background:#fff;border:6px double var(--gold);border-radius:14px;padding:22px 14px;text-align:center;margin:10px 0}
-.cert img{width:80px;height:80px}.cert .ct{font-family:Georgia,serif;font-size:24px;color:var(--navy);margin:6px 0}
+.cert img{width:140px;height:auto}.cert .ct{font-family:Georgia,serif;font-size:24px;color:var(--navy);margin:6px 0}
 .cert .cn{font-family:Georgia,serif;font-size:26px;font-weight:700;color:var(--navy);margin:6px 0}.cert .cs{font-size:20px;font-weight:700;color:var(--gold);margin:4px 0 8px}
 .cert .cc{margin-top:14px;font-size:12px;color:var(--mute)}
 .exambar{position:sticky;top:58px;z-index:4;display:flex;align-items:center;gap:8px;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-weight:700}

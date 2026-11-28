@@ -121,7 +121,7 @@ function saveOpts(){
 VIEWS.home = function(v){
   if(!P||!P.stream){ stack=[]; show('welcome'); return; }
   setTitle('KSSC Form 6');
-  var h='<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/logo.png" style="width:54px;height:54px"><div><b>Mauri, '+esc(P.name.split(' ')[0])+'!</b><br><span class="muted">'+esc(P.stream)+' stream · '+esc(P.school)+'</span></div></div><div class="grid">';
+  var h='<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/logo.png" style="width:80px;height:auto"><div><b>Mauri, '+esc(P.name.split(' ')[0])+'!</b><br><span class="muted">'+esc(P.stream)+' stream · '+esc(P.school)+'</span></div></div><div class="grid">';
   mySubjects().forEach(function(m){ var s=SUBJECTS[m.id]; var t=s?s.topics.length:0, p=s?s.papers.length:0;
     h+='<button class="subj" style="--c:'+m.c+'" onclick="show(\'subject\',\''+m.id+'\')"><span class="ico">'+m.ico+'</span><b>'+m.name+'</b><small>'+t+' topics · '+p+' papers</small></button>'; });
   h+='</div><button class="row" onclick="show(\'progress\')"><span style="font-size:24px">📊</span><span class="grow"><b>My progress</b><small>Quiz scores for every topic</small></span>›</button>';
