@@ -374,5 +374,60 @@ secs:[
 {n:'1–10',q:'',a:'1 <b>A</b> · 2 <b>C</b> half height · 3 <b>B</b> · 4 <b>B</b> fringes closer · 5 <b>A</b> · 6 <b>D</b> v = 2.5 × 40 = 100 m/s · 7 <b>D</b> 2500 × 55 = 137 500 · 8 <b>A</b> · 9 <b>C</b> · 10 <b>D</b>'},
 {n:'11–20',q:'',a:'11 <b>C</b> 350 × 1.5 = 525 J · 12 <b>B</b> · 13 <b>C</b> · 14 <b>D</b> R = P/I² = 600/4 = 150 Ω · 15 <b>B</b> commutator · 16 <b>A</b> · 17 <b>D</b> · 18 <b>A</b> E ∝ 1/r²: 9×10⁴/9 = 1.0×10⁴ · 19 <b>C</b> · 20 <b>B</b> α < β < γ'}
 ]}
+]},
+{y:2020, src:'P2020/2020 KSSC PHYSICS_QA.pdf', note:'Full worked solutions. No MOE marking scheme was published for this year. g = 10 m/s² unless the question gives 9.80.',
+secs:[
+{t:'Q1 – Mirrors and lenses', qs:[
+{n:'1a.',q:'Two plane mirrors at 110°; ray at 30° to mirror 1',a:'At mirror 1 the ray reflects at 30° to the surface (i = r = 60° to the normal). In the triangle formed with mirror 2: 180 − 110 − 30 = 40°, so the ray meets mirror 2 at 40° to its surface → angle of incidence = <b>50°</b>; it reflects at 50° to the normal (40° to the mirror) and leaves the system. Draw the normal on mirror 2 at the point of incidence.'},
+{n:'1b.',q:'Mirrors X and Y; convex mirror image; dentist\'s mirror',a:'(i) Mirror X (large, magnified face): <b>concave</b>. Mirror Y (small face): <b>convex</b>.\n(ii) A convex mirror only forms a <b>virtual</b> image (the reflected rays spread out and never actually meet), so it cannot be caught on a screen.\n(iii) When the tooth is closer than the focus, a concave mirror gives an <b>upright, magnified</b> (virtual) image, so the dentist sees the tooth clearly; it also concentrates light onto the tooth.'},
+{n:'1c.',q:'Concave (diverging) lens; then convex lens',a:'(i) The focus is the point where rays parallel to the principal axis meet after refraction (or appear to come from, for a diverging lens).\n(ii) Ray parallel to the axis → refracts so it appears to come from F (on the object side); ray through P goes straight. The image is between F and P on the same side as the object: <b>virtual</b>, upright, diminished.\n(iii) Convex lens with the object inside F: Size <b>magnified (larger)</b>; Nature <b>virtual and upright</b>.'}
+]},
+{t:'Q2 – Refraction and waves', qs:[
+{n:'2a.',q:'Oil (n = 1.47) → air at the critical angle',a:'(i) The refracted ray runs <b>along the boundary</b>: θr = <b>90°</b>.\n(ii) sin θc = 1.00/1.47 = 0.680 → <b>θc = 42.9°</b>'},
+{n:'2b.',q:'Sound; ripple tank (7 waves in 2 s over 21 cm)',a:'(i) The air particles vibrate <b>parallel</b> to the direction the wave travels (compressions and rarefactions). In water sound travels <b>faster</b> (particles closer together).\n(ii) 7 wavelengths in 21 cm → λ = 3.0 cm = <b>0.030 m</b>\n(iii) f = 7/2 = 3.5 Hz → v = fλ = 3.5 × 0.030 = <b>0.105 m/s</b>'},
+{n:'2c.',q:'Prism; wave model; convex reflector',a:'(i) Indigo (N) bends <b>more</b> than orange (M) at both faces, so N reaches the screen lower (nearer the base direction) and M higher.\n(ii) Light travels as a wave (transverse electromagnetic wave) – it shows wave behaviour such as diffraction and interference, e.g. Young\'s double slit gives bright and dark fringes.\n(iii) The reflected wavefront X\'Y\' is <b>curved outwards</b> (diverging) as if coming from a point behind the reflector.'}
+]},
+{t:'Q3 – Interference and v–t graph', qs:[
+{n:'3a.',q:'Young\'s experiment: Δx = 1.5 mm, λ = 4.5×10⁻⁷ m, L = 0.70 m',a:'(i) They <b>interfere</b>, giving bright and dark bands.\n(ii) d = λL/Δx = 4.5×10⁻⁷ × 0.70/1.5×10⁻³ = <b>2.1×10⁻⁴ m</b>\n(iii) M is an <b>antinode</b> (on a line where crests meet crests – constructive).\n(iv) N lies on the first antinodal line from the centre: path difference = <b>1λ</b> (count the lines from the centre in the diagram – nth line = nλ).'},
+{n:'3b.',q:'Negative values; bus v–t graph',a:'(i) Negative displacement – the object is on the opposite side of the reference point (start). Negative velocity – it is moving in the opposite (negative) direction.\n(ii) Gradient = <b>acceleration</b>; area = <b>displacement/distance</b>.\n(iii) a = (0 − 20)/(20 − 10) = <b>−2.0 m/s²</b> (deceleration)\nDistance in 15 s = ½ × 5 × 20 + 5 × 20 + ½(20 + 10) × 5 = 50 + 100 + 75 = <b>225 m</b>'}
+]},
+{t:'Q4 – Kinematics, vectors, equilibrium', qs:[
+{n:'4a.',q:'Coconut falls 11.2 m',a:'(i) s = ½gt² → t = √(2 × 11.2/10) = <b>1.50 s</b>\n(ii) v = gt = 10 × 1.50 = <b>15.0 m/s</b>'},
+{n:'4b.',q:'Scalars; Maria\'s displacement A → C',a:'(i) <b>Speed</b> and <b>distance</b>.\n(ii) A → B is 24 m north, B → C is 18 m east → displacement = √(24² + 18²) = <b>30 m</b>; direction θ = tan⁻¹(18/24) = 36.9° → <b>N 36.9° E</b> (bearing 037°).'},
+{n:'4c.',q:'Mass; torque; zero net force; plank',a:'(i) Mass = amount of matter in a body (kg) – a measure of its inertia. Torque = turning effect of a force = force × perpendicular distance from the pivot (N m).\n(ii) It is either <b>at rest</b> or moving at <b>constant velocity</b> (Newton\'s 1st law).\n(iii) Up = down: F + 610 = (45.0 + 34.5 + 39.0 + 25.0) × 9.80 = 143.5 × 9.80 = 1406.3 N → <b>F = 796 N</b>'}
+]},
+{t:'Q5 – Momentum, gravity, projectiles', qs:[
+{n:'5a.',q:'Toy cars',a:'(i) <b>Vector</b>; unit <b>kg m/s</b>.\n(ii) 0.06 × 2.0 = 0.06v₃ + 0.07 × 1.5 → 0.12 = 0.06v₃ + 0.105 → <b>v₃ = 0.25 m/s</b> (forward)\n(iii) F = Δp/t on the blue car = 0.07 × 1.5/0.01 = <b>10.5 N</b>'},
+{n:'5b.',q:'Marble; rock on Jupiter',a:'(i) The <b>same</b> – the only force is gravity, so the acceleration is g (downwards) on the way up and on the way down.\n(ii) Mass = 735/9.80 = <b>75.0 kg</b> (mass doesn\'t change). Weight on Jupiter = 2.51 × 735 = <b>1845 N</b>'},
+{n:'5c.',q:'Ball at 18.0 m/s, 44.0°',a:'(i) At F: one arrow straight <b>down</b> (weight). At C: vertical velocity arrow pointing <b>up</b> (shorter than at the start, as the ball is still rising).\n(ii) vᵧ = 18 sin 44° = <b>12.5 m/s</b>; vₓ = 18 cos 44° = <b>12.9 m/s</b>\n(iii) h = vᵧ²/2g = 12.5²/20 = <b>7.8 m</b> (7.97 m with g = 9.8)'}
+]},
+{t:'Q6 – Circular motion and work', qs:[
+{n:'6a.',q:'Block 75.0 g at r = 0.50 m, v = 2.5 m/s',a:'(i) Velocity arrow along the <b>tangent</b> (clockwise direction); force arrow towards the <b>centre C</b>.\n(ii) a = v²/r = 2.5²/0.50 = <b>12.5 m/s²</b>\n(iii) F = ma = 0.075 × 12.5 = <b>0.94 N</b>'},
+{n:'6b.',q:'Fill gaps; work; elastic collision; inclined plane',a:'(i) <b>E</b> area · <b>D</b> energy · <b>C</b> hotness · <b>A</b> state\n(ii) Energy is transferred to the body (its energy increases) when a force moves it in the direction of the force – e.g. lifting a bag gives it gravitational potential energy.\n(iii) Total kinetic energy is <b>conserved</b> (the same before and after).\n(iv) W = Fs = 950 × 3.1 = <b>2945 J</b> (force along the slope)\n(v) Part of the work becomes <b>gravitational potential energy</b> (the box rises) and part is lost as <b>heat/sound due to friction</b>.'}
+]},
+{t:'Q7 – Energy and gases', qs:[
+{n:'7a.',q:'Coconut: Eₚ = 30.0 J at 12.0 m',a:'(i) m = Eₚ/gh = 30.0/(10 × 12.0) = <b>0.25 kg</b>\n(ii) Eₖ = 15.0 J → v = √(2 × 15.0/0.25) = <b>11.0 m/s</b>'},
+{n:'7b.',q:'Spring graph (20 N at 0.16 m)',a:'(i) k = F/x = 20/0.16 = <b>125 N/m</b>\n(ii) E = ½kx² = ½ × 125 × 0.14² = <b>1.23 J</b>'},
+{n:'7c.',q:'Kinetic theory; conversions; Charles\'s law; moles',a:'(i) Gas particles <b>collide with the walls</b>; each collision changes their momentum, giving a force on the wall.\n(ii) Temperature measures the <b>average kinetic energy</b> of the particles.\n(iii) 673.3 K = <b>400.3 °C</b>; 189.2 °C = <b>462.2 K</b>\n(iv) V₂ = V₁T₂/T₁ = 0.700 × 323/288 = <b>0.785 L</b>\n(v) n = PV/RT = 8.00×10⁵ × 2.50×10⁻³/(8.31 × 288) = 2000/2393 = <b>0.836 mol</b>'}
+]},
+{t:'Q8 – Electricity', qs:[
+{n:'8a.',q:'Current, emf; directions',a:'(i) Current = rate of flow of charge (I = q/t), coulombs per second. Emf = energy given to each coulomb of charge by the source (J/C, volts).\n(ii) Conventional current flows from + to −; electrons flow from − to +.'},
+{n:'8b.',q:'V–I graph; resistance',a:'(i) Plot V (y-axis) against I (x-axis): a straight line through the origin.\n(ii) R = gradient = 16.0/1.20 = <b>13.3 Ω</b>'},
+{n:'8c.',q:'5 Ω in series with 30 Ω ∥ 60 Ω, 12 V',a:'(i) 1/Rₚ = 1/30 + 1/60 → Rₚ = 20 Ω; total = 20 + 5 = <b>25 Ω</b>\n(ii) I = 12/25 = <b>0.48 A</b>\n(iii) V = 0.48 × 5 = <b>2.4 V</b>\n(iv) V = 0.48 × 20 = <b>9.6 V</b>'}
+]},
+{t:'Q9 – Magnetism and induction', qs:[
+{n:'9a.',q:'Soft iron core; commutator; galvanometer; force on AB',a:'(i) 1. The soft iron core concentrates the magnetic field and makes it radial, so the deflection is proportional to the current. 2. The commutator reverses the current every half turn so the coil keeps turning in the same direction.\n(ii) Current in the coil inside a magnetic field produces a <b>turning force (torque)</b>; the coil turns against a spring until balanced, and the pointer shows the size of the current.\n(iii) F = BIL = 0.20 × 7.5 × 0.090 = <b>0.135 N</b> (taking AB as the 9.0 cm side; if AB is 4.0 cm, F = 0.060 N)'},
+{n:'9b.',q:'Two wires, 3.0 A each, same direction',a:'(i) Concentric circles around each wire (same direction of rotation for both – right-hand grip rule); the fields cancel between the wires, so few lines there.\n(ii) B = kI/r = 2.0×10⁻⁷ × 3.0/0.15 = <b>4.0×10⁻⁶ T</b>'},
+{n:'9c.',q:'Rod 18.0 cm, 25.0 Ω, B = 2.50×10⁻³ T, v = 2.00 m/s',a:'(i) V = BLv = 2.50×10⁻³ × 0.180 × 2.00 = <b>9.0×10⁻⁴ V</b>\n(ii) I = V/R = 9.0×10⁻⁴/25.0 = <b>3.6×10⁻⁵ A</b>\n(iii) An alternating current in the primary coil makes a <b>changing magnetic field</b> in the iron core; this changing field passes through the secondary coil and induces a voltage in it (Faraday\'s law).'}
+]},
+{t:'Q10 – Fields and radioactivity', qs:[
+{n:'10a.',q:'Two +7.5 mC charges, each 3.0 cm from P at right angles',a:'(i) Field lines curve away from each charge and away from each other; none cross the midpoint (a neutral point between them).\n(ii) Each field: E = kq/r² = 9.0×10⁹ × 7.5×10⁻³/(0.030)² = <b>7.5×10¹⁰ N/C</b>, pointing away from each charge. They are at 90°, so E = √2 × 7.5×10¹⁰ = <b>1.06×10¹¹ N/C</b>, pointing <b>straight down</b> (away from the line joining the charges, perpendicular to it).'},
+{n:'10b.',q:'Isotopes; neutrons; I-131 decay',a:'(i) <b>W</b> (¹²₆W – same atomic number 6 as Y).\n(ii) Y: 14 − 6 = <b>8</b> neutrons; Z: 11 − 5 = <b>6</b> neutrons.\n(iii) Activity falls from 120 to 60 Bq in about <b>8 days</b> → half-life = 8 days.\n(iv) 16 days = 2 half-lives → 30 → 15 → <b>7.5 mg</b>\n(v) 40 → 20 → 10 → 5 g = 3 half-lives = <b>24 days</b>'},
+{n:'10c.',q:'Dangers; short half-lives',a:'(i) Radiation <b>ionises</b> atoms in cells, damaging DNA – it can kill cells, cause burns and radiation sickness, cancer and genetic mutations.\n(ii) A short half-life means the radiation dies away quickly after the scan/treatment, so the patient\'s body (and others) receive a smaller total dose.'}
+]},
+{t:'Section B – Multiple choice', qs:[
+{n:'1–10',q:'',a:'1 <b>B</b> · 2 <b>A</b> convex mirror · 3 <b>C</b> · 4 <b>D</b> · 5 <b>C</b> (identical waves in phase) · 6 <b>A</b> ½ × 9.8 × 3² = 44.1 m · 7 <b>B</b> · 8 <b>D</b> 490/9.8 = 50 kg\n9 <b>C</b> p = 20 × 5 = 100 east; N has 15 × 4 = 60 → M has √(100² − 60²) = 80 → v = 80/5 = 16 m/s\n10 <b>A</b> 1 146 600/(4200 × 65) = 4.2 kg'},
+{n:'11–20',q:'',a:'11 <b>D</b> PV = 3 × 831 = 2493 → P = 2493/5 = 499 kPa · 12 <b>A</b> · 13 <b>D</b> · 14 <b>B</b> R = V²/P = 240²/600 = 96 Ω\n15 <b>C</b> F = BIL = 6.20×10⁻⁵ × 25.0 × 7.50 = 1.16×10⁻² N\n16 <b>C</b> F = 2×10⁻⁷ × 1.5 × 2.0 × 2.5/0.05 = 3.0×10⁻⁵ N\n17 <b>C</b> · 18 F = qE = 5.00×10⁻⁶ × 350 = <b>1.75×10⁻³ N</b>, in the direction of E for a positive charge (D if E points right) · 19 <b>B</b> helium · 20 <b>C</b>'}
+]}
 ]}
 ]});
