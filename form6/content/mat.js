@@ -332,5 +332,51 @@ secs:[
 {t:'Q10 – Area', qs:[
 {n:'10.',q:'y = x² − 4x and line M through (0, 0) and (6, 12)',a:'I. ∫₀⁴ (x² − 4x) dx = [x³/3 − 2x²]₀⁴ = 64/3 − 32 = <b>−32/3</b> (the area is below the x-axis)\nII. M: gradient 12/6 = 2 → <b>y = 2x</b>\nIII. ∫₄⁶ (x² − 4x) dx = (72 − 72) − (64/3 − 32) = <b>32/3</b>\nIV. Area between them = ∫₀⁶ [2x − (x² − 4x)] dx = ∫₀⁶ (6x − x²) dx = [3x² − x³/3]₀⁶ = 108 − 72 = <b>36 units²</b>'}
 ]}
+]},
+{y:2020, src:'P2020/2020 KSSC MATHEMATICS.pdf', note:'Full worked solutions. No MOE marking scheme was published for this year, so every answer was worked out and checked independently.',
+secs:[
+{t:'Section A – Multiple choice', qs:[
+{n:'1–5',q:'',a:'1 <b>a</b> log x² + log 3x − log 2x = log(3x³/2x) = log(3x²/2)\n2 <b>d</b> √(5² + 1²) = √26\n3 <b>b</b> f(−3) = 0\n4 <b>c</b> 4(x − 2)/(x − 2) → 4\n5 <b>d</b> amplitude 2, period 360°'},
+{n:'6–10',q:'',a:'6 <b>c</b> y > 0\n7 <b>d</b> z = (30 − 40)/5 = −2\n8 <b>c</b> y = −3x + c through (2, 1): c = 7 → 3x + y − 7 = 0\n9 <b>a</b> (x − 5)/(x − 2) × (x − 2)/[(x − 5)(x + 5)] = 1/(x + 5)\n10 <b>c</b> f(−2) = −8 + 4k − 4 = 0 → k = 3'},
+{n:'11–15',q:'',a:'11 <b>a</b> t₃ = t₁ + 2d → 0 = 16 + 2d → d = −8\n12 <b>d</b> y = 0 and x = −1\n13 <b>c</b> f′(−2) = 4(−2) = −8 → normal gradient = 1/8\n14 <b>c</b> ∫(6x² + 2) dx = 2x³ + 2x + c\n15 <b>c</b> 218 × π/180 = 3.80 rad'},
+{n:'16–20',q:'',a:'16 <b>d</b> s = rθ = 4 × 3π/4 = 3π\n17 <b>b</b> r = −⅓ → S∞ = 3/(1 + ⅓) = 2.25\n18 <b>c</b> 2 × 6 = 12\n19 <b>d</b> 8 to 12 is μ ± 1σ → 0.6826\n20 <b>d</b> a = 3, r = 2: S₂₀ = 3(2²⁰ − 1) = 3 145 725'}
+]},
+{t:'Q1 – Algebra and logs', qs:[
+{n:'1A–C.',q:'(16/x⁴)^½; (x − 5)/3 ≥ (x + 1)/2; 3 = log₅125',a:'A. <b>4/x²</b>\nB. 2(x − 5) ≥ 3(x + 1) → 2x − 10 ≥ 3x + 3 → <b>x ≤ −13</b>\nC. <b>5³ = 125</b>'},
+{n:'1D–F.',q:'log x − log 3 = log 6; 2³ˣ = 32; remainder of x³ − 2x² + 2 ÷ (x − 1)',a:'D. log(x/3) = log 6 → <b>x = 18</b>\nE. 2³ˣ = 2⁵ → <b>x = 5/3</b>\nF. p(1) = 1 − 2 + 2 = <b>1</b>'}
+]},
+{t:'Q2 – Algebra', qs:[
+{n:'2A–D.',q:'ax − m = bx + h; 3x² − 5x − 2 = 0; simultaneous; x²/4 − 1/9',a:'A. ax − bx = h + m → <b>x = (h + m)/(a − b)</b>\nB. (3x + 1)(x − 2) = 0 → <b>x = 2 or −⅓</b>\nC. x² − x − 6 = x + 9 → x² − 2x − 15 = 0 → (x − 5)(x + 3) = 0 → <b>(5, 14) and (−3, 6)</b>\nD. <b>(x/2 − 1/3)(x/2 + 1/3)</b>'}
+]},
+{t:'Q3 – Circle', qs:[
+{n:'3.',q:'Diameter AB on y = ½x − 2',a:'A = (4, 0), B = (0, −2).\ni. AB = √(4² + 2²) = √20 = <b>4.47 units</b>\nii. r = √5 = <b>2.24 units</b>\niii. Centre = midpoint = <b>(2, −1)</b>\niv. The line makes tan⁻¹(½) = 26.6° with the x-axis, so <b>63.4°</b> with the y-axis.\nv. <b>(x − 2)² + (y + 1)² = 5</b> (the centre is not at the origin, so this form is needed)\nvi. Perpendicular gradient −2 through (2, −1): <b>y = −2x + 3</b>'}
+]},
+{t:'Q4 – Sequences', qs:[
+{n:'4A.',q:'GP 7/2, x, 1/2',a:'x/(7/2) = (1/2)/x → x² = 7/4 → <b>x = ±√7/2 ≈ ±1.32</b>'},
+{n:'4B.',q:'1, 5, 9, 13, … and 19, 17, 15, 13, …: equal sums',a:'S₁ = (n/2)[2 + 4(n − 1)] = n(2n − 1); S₂ = (n/2)[38 − 2(n − 1)] = n(20 − n)\n2n − 1 = 20 − n → <b>n = 7</b> (check: both sums = 91)'}
+]},
+{t:'Q5 – Probability', qs:[
+{n:'5A.',q:'Age of first drink: μ = 15, σ = 2',a:'i. z = (18 − 15)/2 = 1.5 → P = 0.5 + 0.4332 = <b>0.9332</b>\nii. z = (21 − 15)/2 = 3 → P(X < 21) = 0.5 + 0.4987 = 0.9987 → 500 × 0.9987 ≈ <b>499 men</b> started drinking under 21 (so are not eligible on these grounds)'},
+{n:'5B.',q:'Buses late: A 0.3, B 0.2, C 0.1',a:'i. P(all late) = 0.3 × 0.2 × 0.1 = <b>0.006</b>\nii. P(exactly one late) = 0.3(0.8)(0.9) + 0.7(0.2)(0.9) + 0.7(0.8)(0.1) = 0.216 + 0.126 + 0.056 = <b>0.398</b>'}
+]},
+{t:'Q6 – Functions', qs:[
+{n:'6A–B.',q:'g(x) = 2ˣ⁺³; f(x) = √(4 − x)',a:'A. Exponential curve through (−3, 1), (−2, 2), (−1, 4), (0, 8); approaches y = 0 for very negative x.\nB. i. Domain <b>x ≤ 4</b> ii. Undefined for <b>x > 4</b> (negative under the square root).'},
+{n:'6C.',q:'Sketch y = (x + 1)(x − 2)²',a:'x-intercepts: −1 (crosses) and 2 (touches – double root); y-intercept 4. dy/dx = (x − 2)(3x) = 0 → local max at <b>(0, 4)</b>, local min at <b>(2, 0)</b>. Positive cubic: starts low on the left, rises through −1 to (0, 4), falls to touch at 2, then rises.'}
+]},
+{t:'Q7 – Calculus', qs:[
+{n:'7A.',q:'g(x) = 2x² + x − 2',a:'i. g′(x) = lim(h→0) [g(x + h) − g(x)]/h = lim [2(x + h)² + (x + h) − 2 − 2x² − x + 2]/h = lim (4xh + 2h² + h)/h = lim (4x + 2h + 1) = <b>4x + 1</b>\nii. At x = 2: g′(2) = <b>9</b> (note g(2) = 8, so the point should read (2, 8))'},
+{n:'7B.',q:'S = 4t³ + 3t² − 6t + 8',a:'i. v = 12t² + 6t − 6 → v(0) = <b>−6 m/s</b>\nii. a = 24t + 6 → a(3) = <b>78 m/s²</b>'}
+]},
+{t:'Q8 – Trigonometry', qs:[
+{n:'8A.',q:'Flag pole BE, AB = BC, DE = 20 m, angle A = angle BDC = 50°',a:'Angle BEC = 40° (triangle EBC matches EBA). In triangle CDE: angle EDC = 180 − 50 = 130°, angle DEC = 40°, so angle DCE = 10°.\ni. Sine rule: CD/sin 40° = 20/sin 10° → CD = 20 × 0.6428/0.1736 = <b>74.0 m</b>\nii. BD = CD cos 50° = 47.6 m → BE = 47.6 + 20 = <b>67.6 m</b>'},
+{n:'8B–C.',q:'cos 2θ = 0.5; triangle 11, 15, 8 cm',a:'B. 2θ = 60°, 300°, 420°, 660° → <b>θ = 30°, 150°, 210°, 330°</b>\nC. Cosine rule: cos x = (11² + 15² − 8²)/(2 × 11 × 15) = 282/330 = 0.8545 → <b>x = 31.3°</b>'}
+]},
+{t:'Q9 – Mixed', qs:[
+{n:'9A–D.',q:'',a:'A. <b>Σ (2n − 1), n = 1 to 6</b>\nB. 0.4861 − 0.4032 = <b>0.0829</b>\nC. <b>√3/2</b>\nD. f(−2) = 1/4 = <b>0.25</b>'},
+{n:'9E.',q:'Sector r = 4 cm, angle 30°',a:'i. Arc = rθ = 4 × π/6 = <b>2.09 cm</b>\nii. Area = ½r²θ = ½ × 16 × π/6 = <b>4.19 cm²</b>'}
+]},
+{t:'Q10 – Integration', qs:[
+{n:'10.',q:'f(x) = x(x − 2)(x + 2) = x³ − 4x',a:'A i. Area = ∫₋₂⁰ (x³ − 4x) dx − ∫₀² (x³ − 4x) dx (or 2∫₋₂⁰ f dx by symmetry)\nii. ∫₋₂⁰ (x³ − 4x) dx = [x⁴/4 − 2x²]₋₂⁰ = 0 − (4 − 8) = 4; the part from 0 to 2 is −4 → total area = <b>8 units²</b>\nB. Gradient = (3 − 0)/(2 − (−4)) = <b>½</b>\nC. ∫(x − ⅓x⁻²) dx = <b>x²/2 + 1/(3x) + c</b>'}
+]}
 ]}
 ]});
