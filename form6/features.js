@@ -154,7 +154,7 @@ VIEWS.cert = function(v, id){
   if(!subjectDone(id)){ v.innerHTML='<div class="card">Pass every topic quiz (50% or more) in '+m.name+' to earn this certificate.</div>'; return; }
   var d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   var avg=0,n=0; SUBJECTS[id].topics.forEach(function(t,i){var r=SC[id+'|'+i]; if(r){avg+=r.best;n++;}}); avg=Math.round(100*avg/n);
-  v.innerHTML='<div class="cert"><img src="img/logo.svg"><div class="ct">Certificate of Achievement</div><div class="muted">This certifies that</div>'+
+  v.innerHTML='<div class="cert"><img src="img/logo.png"><div class="ct">Certificate of Achievement</div><div class="muted">This certifies that</div>'+
    '<div class="cn">'+esc(P.name)+'</div><div>'+esc(P.school)+(P.cls?' · '+esc(P.cls):'')+'</div>'+
    '<div class="muted" style="margin-top:10px">has passed every topic in</div><div class="cs">KSSC Form 6 '+m.name+'</div>'+
    '<div>Average best score: <b>'+avg+'%</b></div><div class="muted" style="margin-top:12px">'+d+'</div><div class="cc">Created by '+esc(CREATOR)+'</div></div>'+

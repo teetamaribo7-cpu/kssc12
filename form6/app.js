@@ -76,7 +76,7 @@ var VIEWS = {};
 VIEWS.welcome = function(v){
   setTitle('KSSC Form 6');
   var opts='<option value="">'+L('chooseSchool')+'</option>'+SCHOOLS.map(function(x){return '<option>'+esc(x)+'</option>';}).join('')+'<option value="__other">'+L('other')+'</option>';
-  v.innerHTML = '<div class="hero"><img src="img/logo.svg" alt="TM logo"><h1>KSSC Form 6</h1>'+
+  v.innerHTML = '<div class="hero"><img src="img/logo.png" alt="TM logo"><h1>KSSC Form 6</h1>'+
    '<p class="muted">Notes, quizzes and worked past-paper solutions for Form 6 (Year 12) students in Kiribati.</p></div>'+
    '<div class="card"><label>'+L('name')+'</label><input id="n" placeholder="e.g. Teeta Maribo">'+
    '<label>'+L('school')+'</label><select id="ss" onchange="document.getElementById(\'s\').style.display=this.value===\'__other\'?\'block\':\'none\'">'+opts+'</select>'+
@@ -121,7 +121,7 @@ function saveOpts(){
 VIEWS.home = function(v){
   if(!P||!P.stream){ stack=[]; show('welcome'); return; }
   setTitle('KSSC Form 6');
-  var h='<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/logo.svg" style="width:54px;height:54px"><div><b>Mauri, '+esc(P.name.split(' ')[0])+'!</b><br><span class="muted">'+esc(P.stream)+' stream · '+esc(P.school)+'</span></div></div><div class="grid">';
+  var h='<div class="card" style="display:flex;gap:12px;align-items:center"><img src="img/logo.png" style="width:54px;height:54px"><div><b>Mauri, '+esc(P.name.split(' ')[0])+'!</b><br><span class="muted">'+esc(P.stream)+' stream · '+esc(P.school)+'</span></div></div><div class="grid">';
   mySubjects().forEach(function(m){ var s=SUBJECTS[m.id]; var t=s?s.topics.length:0, p=s?s.papers.length:0;
     h+='<button class="subj" style="--c:'+m.c+'" onclick="show(\'subject\',\''+m.id+'\')"><span class="ico">'+m.ico+'</span><b>'+m.name+'</b><small>'+t+' topics · '+p+' papers</small></button>'; });
   h+='</div><button class="row" onclick="show(\'progress\')"><span style="font-size:24px">📊</span><span class="grow"><b>My progress</b><small>Quiz scores for every topic</small></span>›</button>';
@@ -212,7 +212,7 @@ VIEWS.settings = function(v){
     '<button class="row" onclick="show(\'stream\')">🔀<span class="grow">'+L('changeStream')+'</span>›</button>';
   h+='<button class="row" onclick="toggleLang()">🌐<span class="grow">'+L('language')+': <b>'+(LANG==='en'?'English':'Te Kiribati')+'</b></span>›</button>';
   h+='<button class="row" onclick="show(\'teacher\')">👩‍🏫<span class="grow">'+L('teacher')+'<small>Teachers only – needs a school PIN</small></span>›</button>';
-  h+='<div class="card hero"><img src="img/logo.svg"><h2>KSSC Form 6</h2><p class="muted">Version '+APP_VERSION+'<br>Notes, topic quizzes and worked solutions for KSSC past papers (MOE Kiribati).<br>Solutions are worked out independently and checked against the official marking schemes.</p><b>Created by '+esc(CREATOR)+'</b></div>';
+  h+='<div class="card hero"><img src="img/logo.png"><h2>KSSC Form 6</h2><p class="muted">Version '+APP_VERSION+'<br>Notes, topic quizzes and worked solutions for KSSC past papers (MOE Kiribati).<br>Solutions are worked out independently and checked against the official marking schemes.</p><b>Created by '+esc(CREATOR)+'</b></div>';
   v.innerHTML=h;
 };
 function toggleLang(){ LANG = LANG==='en'?'ki':'en'; save('lang',LANG); save('newsAt',0); if(window.checkNews) checkNews(); if(LANG==='ki' && !Object.keys(STR.ki).length) toast('Te Kiribati translation coming soon'); show('settings',null,true); }
@@ -253,7 +253,7 @@ function loadSchool(){
 }
 function start(){
   stack=[];
-  if(new Date() > new Date(EXPIRY+'T23:59:59')){ $('back').style.visibility='hidden'; $('view').innerHTML='<div class="card hero"><img src="img/logo.svg"><h2>KSSC Form 6</h2><p>'+L('expired')+'</p><p class="credit">Created by '+esc(CREATOR)+'</p></div>'; return; }
+  if(new Date() > new Date(EXPIRY+'T23:59:59')){ $('back').style.visibility='hidden'; $('view').innerHTML='<div class="card hero"><img src="img/logo.png"><h2>KSSC Form 6</h2><p>'+L('expired')+'</p><p class="credit">Created by '+esc(CREATOR)+'</p></div>'; return; }
   show(P&&P.stream?'home':'welcome');
 }
 window.goBack=goBack;
