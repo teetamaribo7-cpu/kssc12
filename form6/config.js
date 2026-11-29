@@ -1,6 +1,6 @@
 // Paste the Google Apps Script Web App URL here (ends with /exec).
 var SHEET_URL = "https://script.google.com/macros/s/AKfycbwrJ6ldhv1w2ZOjsL_ErkTIEtSALQ7Ok9UYoCHyzY6bk9en1irrmJRXJlMvkAIpjUVP/exec";
-var APP_VERSION = "1.2";
+var APP_VERSION = "1.3";
 var CREATOR = "teetamaribo7";
 var EXPIRY = "2028-01-31";          // app stops working after this date
 // Schools offering Form 6 (Year 12). Students can also choose "Other" and type their school.
