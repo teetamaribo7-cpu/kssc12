@@ -96,3 +96,6 @@ body.calcon #calcBtn{display:none}
 .mnav.done{background:#d9f2e1;border-color:#5bb879}.mnav.cur{outline:3px solid var(--gold)}
 .more{border-top:2px dashed #d9dfeb;margin-top:18px;padding-top:6px}.mist{background:#fdecea;border-left:4px solid var(--bad);padding:8px 10px;border-radius:8px;margin:8px 0}
 .mist>b:first-child{display:block;margin-bottom:2px}
+.linkbtn{background:none;border:0;color:#8a5a00;font-size:14px;text-decoration:underline;padding:10px 4px;width:100%;text-align:center}
+.plancard .planrow{display:flex;gap:10px}.plancard .planrow>div{flex:1;background:#f4f6fb;border-radius:12px;padding:10px;text-align:center}
+.plancard .planrow b{display:block;font-size:24px}.plancard .planrow small{color:#667;font-size:12px}

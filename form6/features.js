@@ -307,3 +307,102 @@ function mockFinish(){
   var tab=load('tab_'+id,'t'); if(tab!=='t') return; var r=SC[id+'|mock'], pc=r?Math.round(100*r.best):null;
   var b=document.createElement('div'); b.innerHTML='<button class="row" style="border-left:5px solid var(--gold)" onclick="MK=null;show(\'mock\',\''+id+'\')"><span style="font-size:22px">📝</span><span class="grow"><b>Mock exam – all topics</b><small>'+MOCKN+' questions · '+MOCKMIN+' minutes · auto-marked'+(pc!==null?' · best '+pc+'%':'')+'</small></span>›</button>';
   var tabs=v.querySelector('.tabs'); if(tabs) tabs.parentNode.insertBefore(b.firstChild, tabs.nextSibling); }; })();
+
+// ---------- v1.4: report a question, backup/restore code, streak, exam countdown + study plan ----------
+function srvOK(){ var n=load('news',null); return !!(n&&n.server>=2); }
+function queueExtra(r){
+  if(srvOK()){ queueResult(r); return true; }
+  var p=load('pend',[]); p.push(r); save('pend',p); return false;
+}
+function releasePending(){ if(!srvOK()) return; var p=load('pend',[]); if(!p.length) return; var q=load('queue',[]); save('queue',q.concat(p)); save('pend',[]); flush(); }
+(function(){ var sn=showNews; showNews=function(d){ sn(d); releasePending(); }; })();
+function plain(h){ var d=document.createElement('div'); d.innerHTML=String(h||''); return (d.textContent||'').replace(/\s+/g,' ').trim(); }
+
+// --- report a wrong question ---
+function reportQ(s,t,i){
+  var q=SUBJECTS[s].topics[t].quiz[i];
+  var note=prompt('What is wrong with this question? (e.g. "the answer should be B", "typing mistake")','');
+  if(note===null) return;
+  var sent=queueExtra({type:'report', date:new Date().toISOString(), device:deviceId(), name:P.name, school:P.school,
+    subject:meta(s).name, topic:SUBJECTS[s].topics[t].t, qnum:i+1, question:plain(q.q).slice(0,400), answer:plain(q.o[q.a]).slice(0,200), note:String(note).slice(0,500)});
+  toast(sent?'Thank you! Your report was sent to the app maker.':'Thank you! Your report is saved and will be sent soon.');
+}
+(function(){ var base=answer; answer=function(b){ base(b); var it=QZ&&QZ.items[QZ.i], fb=$('fb'); if(!it||!fb) return;
+  fb.insertAdjacentHTML('beforeend','<button class="linkbtn" onclick="reportQ(\''+it.s+'\','+it.t+','+it.i+')">⚑ Report a problem with this question</button>'); }; })();
+(function(){ var base=mockFinish; mockFinish=function(){ var items=MK?MK.items.slice():null, ans=MK?MK.ans:null; base();
+  if(!items) return; var cards=document.querySelectorAll('#view .card'), k=0;
+  items.forEach(function(it,j){ var q=SUBJECTS[it.s].topics[it.t].quiz[it.i]; if(ans[j]===q.a) return; });
+  [].forEach.call(document.querySelectorAll('#view .card .muted'),function(m){ var mm=/^Q(\d+)$/.exec(m.textContent); if(!mm) return; var it=items[+mm[1]-1];
+    m.parentNode.insertAdjacentHTML('beforeend','<button class="linkbtn" onclick="reportQ(\''+it.s+'\','+it.t+','+it.i+')">⚑ Report a problem with this question</button>'); }); }; })();
+
+// --- study days, streak ---
+function today(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function markStudy(){ var d=load('days',[]), t=today(); if(d.indexOf(t)<0){ d.push(t); if(d.length>400) d=d.slice(-400); save('days',d); } }
+function streak(){ var d=load('days',[]); if(!d.length) return 0; var set={}; d.forEach(function(x){set[x]=1;}); var n=0, dt=new Date();
+  var key=function(x){ return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); };
+  if(!set[key(dt)]) dt.setDate(dt.getDate()-1);
+  while(set[key(dt)]){ n++; dt.setDate(dt.getDate()-1); } return n; }
+(function(){ var base=queueResult; queueResult=function(r){ if(r&&!r.type) markStudy(); base(r); }; })();
+
+// --- exam date + study plan ---
+function daysToExam(){ var e=load('examDate',''); if(!e) return null; var d=Math.ceil((new Date(e+'T08:00:00')-new Date())/864e5); return d; }
+function studyToday(){
+  var subs=mySubjects(), lists=subs.map(function(m){ var s=SUBJECTS[m.id]; if(!s) return [];
+    return s.topics.map(function(t,i){ var r=SC[m.id+'|'+i]; return {s:m.id,i:i,t:t.t,score:r?r.best:-1}; })
+      .filter(function(x){ var tp=s.topics[x.i]; return tp.quiz&&tp.quiz.length&&x.score<0.8; })
+      .sort(function(a,b){ var A=a.score<0?0.45:a.score, B=b.score<0?0.45:b.score; return A-B||a.i-b.i; }); });
+  var out=[], k=0, seed=new Date().getDate();
+  lists=lists.filter(function(l){return l.length;});
+  for(var r=0; out.length<3 && r<20; r++){ var l=lists[(seed+r)%Math.max(lists.length,1)]; if(l&&l.length) out.push(l.shift()); if(!lists.some(function(x){return x.length;})) break; }
+  return out;
+}
+VIEWS.plan=function(v){ setTitle('My exam date');
+  var e=load('examDate','');
+  v.innerHTML='<div class="card"><p>When does your KSSC exam start? The app will count down the days and choose the topics to study each day, weakest first.</p>'+
+    '<input type="date" id="exd" value="'+esc(e)+'" style="width:100%;padding:12px;font-size:17px;border:1px solid #ccd;border-radius:10px"></div>'+
+    '<button class="btn gold wide" onclick="var x=$(\'exd\').value; if(!x){toast(\'Pick a date\');return;} save(\'examDate\',x); toast(\'Saved\'); goBack();">Save</button>'+
+    (e?'<button class="btn ghost wide" onclick="save(\'examDate\',\'\'); toast(\'Removed\'); goBack();">Remove exam date</button>':'');
+};
+(function(){ var base=VIEWS.home; VIEWS.home=function(v){ base(v); if(!P||!P.stream) return;
+  var st=streak(), dx=daysToExam(), plan=studyToday();
+  var h='<div class="card plancard"><div class="planrow"><div><b>🔥 '+st+'</b><small>day'+(st===1?'':'s')+' in a row</small></div>'+
+    '<div onclick="show(\'plan\')" style="cursor:pointer"><b>📅 '+(dx===null?'–':dx<0?'0':dx)+'</b><small>'+(dx===null?'tap to set exam date':dx<=0?'exams have started – good luck!':'days to exams')+'</small></div></div>';
+  if(st===0) h+='<p class="muted" style="margin:6px 0 0">Finish one quiz today to start your streak.</p>';
+  if(plan.length) h+='<div style="margin-top:10px"><b>📌 Study today</b>'+plan.map(function(x){ return '<button class="row" onclick="show(\'topic\',[\''+x.s+'\','+x.i+'])"><span class="grow">'+esc(x.t)+'<small>'+esc(meta(x.s).name)+(x.score<0?' · not tried yet':' · best '+Math.round(100*x.score)+'%')+'</small></span>›</button>'; }).join('')+'</div>';
+  h+='</div>';
+  var d=document.createElement('div'); d.innerHTML=h; var news=$('news'); v.insertBefore(d.firstChild, news?news.nextSibling:(v.children[1]||null)); }; })();
+
+// --- backup and restore code ---
+var BK_SKIP={dev:1,queue:1,pend:1,news:1,newsAt:1,ping:1};
+function bkData(){ var o={}; for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k.indexOf('f6_')!==0) continue; var kk=k.slice(3); if(BK_SKIP[kk]) continue; o[kk]=localStorage.getItem(k); } return o; }
+function newCode(){ var a='ABCDEFGHJKMNPQRSTUVWXYZ23456789', c=''; for(var i=0;i<6;i++) c+=a[Math.floor(Math.random()*a.length)]; return c; }
+VIEWS.backup=function(v){ setTitle('Backup and restore');
+  var code=load('bkcode',''), when=load('bkwhen','');
+  var h='<div class="card"><h3 style="margin-top:0">💾 Keep your progress safe</h3><p>Make a backup code. If you lose or change your phone, type the code on the new phone to get your scores, mistakes and badges back.</p>'+
+    (code?'<p>Your code: <b style="font-size:26px;letter-spacing:3px">'+esc(code)+'</b><br><small class="muted">Last backup: '+esc(when)+'</small></p><p><b>Write this code in your exercise book.</b></p>':'')+
+    '<button class="btn gold wide" onclick="makeBackup()">'+(code?'Update my backup now':'Make my backup code')+'</button><p class="muted" style="font-size:13px">Needs internet once to send the backup.</p></div>'+
+    '<div class="card"><h3 style="margin-top:0">♻️ Restore on this phone</h3><input id="rcode" maxlength="6" placeholder="6-letter code" style="width:100%;padding:12px;font-size:20px;letter-spacing:3px;text-transform:uppercase;border:1px solid #ccd;border-radius:10px"><button class="btn wide" style="margin-top:10px" onclick="doRestore()">Restore my progress</button><p class="muted" style="font-size:13px">This replaces the progress on this phone.</p></div>';
+  v.innerHTML=h;
+};
+function makeBackup(){
+  var code=load('bkcode','')||newCode(); save('bkcode',code); save('bkwhen',new Date().toLocaleString());
+  var sent=queueExtra({type:'backup', code:code, date:new Date().toISOString(), device:deviceId(), name:P?P.name:'', school:P?P.school:'', data:JSON.stringify(bkData())});
+  toast(sent?(navigator.onLine?'Backup sent ✓':'Backup saved – it will be sent when you have internet'):'Code made. The backup will be sent once your school’s results sheet is updated.');
+  show('backup',null,true);
+}
+function doRestore(){
+  var c=($('rcode').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''); if(c.length!==6){ toast('The code has 6 letters/numbers'); return; }
+  if(!navigator.onLine){ toast('Connect to the internet to restore'); return; }
+  toast('Looking for your backup…');
+  getJSON({action:'restore',code:c}, function(d,err){
+    if(!d||!d.ok||!d.data){ toast(err||'No backup found for that code'); return; }
+    if(!confirm('Restore the progress of '+(d.name||'this student')+'? This replaces the progress on this phone.')) return;
+    try{ var o=JSON.parse(d.data); Object.keys(o).forEach(function(k){ if(!BK_SKIP[k]) localStorage.setItem('f6_'+k,o[k]); }); save('bkcode',c); }catch(e){ toast('That backup could not be read'); return; }
+    alert('Progress restored ✓'); location.reload();
+  });
+}
+(function(){ var base=VIEWS.settings; VIEWS.settings=function(v){ base(v); if(!P||!P.stream) return;
+  var d=document.createElement('div'); d.innerHTML='<button class="row" onclick="show(\'backup\')">💾<span class="grow">Backup and restore code<small>Get your progress back on a new phone</small></span>›</button><button class="row" onclick="show(\'plan\')">📅<span class="grow">My exam date<small>Countdown and daily study plan</small></span>›</button>';
+  var rows=v.querySelectorAll('.row'); var after=rows[rows.length-1]; while(d.firstChild) v.insertBefore(d.firstChild, after); }; })();
+(function(){ var base=VIEWS.welcome; VIEWS.welcome=function(v){ base(v); if(P&&P.stream) return;
+  v.insertAdjacentHTML('beforeend','<button class="btn ghost wide" onclick="show(\'backup\')">♻️ I have a restore code</button>'); }; })();
