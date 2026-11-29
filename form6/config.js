@@ -8,14 +8,18 @@ var SCHOOLS = [
   "King George V & Elaine Bernacchi School (KGV/EBS)",
   "St Louis High School",
   "Sacred Heart High School",
-  "St Francis High School",
+  "William Goward Memorial College",
+  "Moroni High School",
+  "Church of God High School",
+  "Itoinimainiku High School",
   "Immaculate Heart College",
   "St Joseph's College",
-  "Moroni High School",
-  "Hiram Bingham High School",
   "Stephen Whitmee High School",
-  "William Goward Memorial College",
+  "Chevalier School",
   "Kauma High School",
+  "Hiram Bingham High School",
+  "George Eastman High School",
   "Tabiteuea North Senior Secondary School",
-  "Melaengi Tabai Secondary School (Kiritimati)"
+  "St Francis High School",
+  "Melaengi Tabai Secondary School (Tabuaeran)"
 ];
