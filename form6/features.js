@@ -253,3 +253,57 @@ function calcEval(ex){
   return r;
 }
 document.addEventListener('DOMContentLoaded',calcInit); if(document.readyState!=='loading') setTimeout(calcInit,0);
+
+// ---------- auto-marked mock exam (v1.3) ----------
+// 40 questions spread across every topic, 60 minutes, no feedback until the end, then a marked report.
+var MOCKN=40, MOCKMIN=60, MK=null, MKT=null;
+function mockItems(id){
+  var s=SUBJECTS[id], per=[], out=[];
+  s.topics.forEach(function(t,ti){ var q=(t.quiz||[]).map(function(x,i){return {s:id,t:ti,i:i};}); if(q.length) per.push(shuffle(q)); });
+  var k=0; while(out.length<MOCKN && per.some(function(p){return p.length;})){ var p=per[k%per.length]; if(p.length) out.push(p.pop()); k++; }
+  return shuffle(out);
+}
+VIEWS.mock=function(v,id){
+  var m=meta(id); setTitle('Mock exam: '+m.name);
+  if(!MK||MK.id!==id){
+    var nq=0; SUBJECTS[id].topics.forEach(function(t){nq+=(t.quiz||[]).length;}); var best=SC[id+'|mock'];
+    v.innerHTML='<div class="card"><h2 style="margin-top:0">📝 '+esc(m.name)+' mock exam</h2><p>'+Math.min(MOCKN,nq)+' questions from <b>all topics</b>, '+MOCKMIN+' minutes.</p><ul style="padding-left:18px;line-height:1.6"><li>No answers are shown until you finish – just like the real exam.</li><li>You can skip and come back using the question numbers.</li><li>At the end you get your mark, your weakest topics and the worked answers.</li></ul>'+(best?'<p class="muted">Your best so far: <b>'+Math.round(100*best.best)+'%</b></p>':'')+'</div><button class="btn gold wide" onclick="mockStart(\''+id+'\')">⏱ Start mock exam</button>';
+    return; }
+  mockDraw();
+};
+function mockStart(id){ MK={id:id, items:mockItems(id), ans:{}, i:0, end:Date.now()+MOCKMIN*60000}; clearInterval(MKT); MKT=setInterval(mockTick,1000); mockDraw(); }
+function mockTick(){ var c=$('mclock'); if(!MK){ clearInterval(MKT); return; } var r=Math.max(0,MK.end-Date.now());
+  if(c){ var mm=Math.floor(r/60000), ss=Math.floor(r/1000)%60; c.textContent=mm+':'+(ss<10?'0':'')+ss+' left'; }
+  if(r===0){ toast('Time is up!'); mockFinish(); } }
+function mockDraw(){
+  var it=MK.items[MK.i], q=SUBJECTS[it.s].topics[it.t].quiz[it.i], chosen=MK.ans[MK.i];
+  if(!it.ord) it.ord=shuffle(q.o.map(function(o,k){return k;}));
+  var nav=MK.items.map(function(x,k){ return '<button class="mnav'+(k===MK.i?' cur':'')+(MK.ans[k]!=null?' done':'')+'" onclick="MK.i='+k+';mockDraw()">'+(k+1)+'</button>'; }).join('');
+  var h='<div class="exambar">⏱ <span id="mclock"></span><span style="margin-left:auto">'+Object.keys(MK.ans).length+'/'+MK.items.length+' answered</span></div>'+
+    '<div class="card"><div class="muted">Question '+(MK.i+1)+' of '+MK.items.length+'</div><div class="q"><b>'+q.q+'</b></div>';
+  it.ord.forEach(function(k){ h+='<button class="opt'+(chosen===k?' picked':'')+'" onclick="MK.ans[MK.i]='+k+';if(MK.i<MK.items.length-1)MK.i++;mockDraw()">'+q.o[k]+'</button>'; });
+  h+='</div><div style="display:flex;gap:8px"><button class="btn ghost" style="flex:1" '+(MK.i?'':'disabled')+' onclick="MK.i--;mockDraw()">‹ Back</button><button class="btn ghost" style="flex:1" '+(MK.i<MK.items.length-1?'':'disabled')+' onclick="MK.i++;mockDraw()">Next ›</button></div>'+
+    '<div class="card"><div class="muted" style="font-size:13px;margin-bottom:6px">Jump to a question (green = answered)</div><div class="mnavs">'+nav+'</div></div>'+
+    '<button class="btn gold wide" onclick="if(confirm(\'Finish and mark your exam?\'))mockFinish()">✅ Finish and mark</button>';
+  $('view').innerHTML=h; mockTick(); window.scrollTo(0,0);
+}
+function mockFinish(){
+  if(!MK) return; clearInterval(MKT); var id=MK.id, s=SUBJECTS[id], n=MK.items.length, sc=0, byT={}, wrong=[];
+  MK.items.forEach(function(it,k){ var q=s.topics[it.t].quiz[it.i], ok=MK.ans[k]===q.a, key=it.s+'|'+it.t+'|'+it.i;
+    byT[it.t]=byT[it.t]||[0,0]; byT[it.t][1]++; if(ok){ sc++; byT[it.t][0]++; if(WRONG[key]) delete WRONG[key]; } else { WRONG[key]=1; wrong.push({q:q,k:k,c:MK.ans[k]}); } });
+  save('wrong',WRONG);
+  var f=sc/n, r=SC[id+'|mock']||{best:0,tries:0}; r.best=Math.max(r.best,f); r.last=f; r.tries++; SC[id+'|mock']=r; save('scores',SC);
+  STATS.quizzes++; if(f===1) STATS.perfect++; save('stats',STATS);
+  queueResult({date:new Date().toISOString(), device:deviceId(), name:P.name, school:P.school, cls:P.cls, stream:P.stream, subject:meta(id).name, topic:'Mock exam', score:sc, total:n, percent:Math.round(100*f)});
+  var grade=f>=.8?'A – excellent':f>=.65?'B – good':f>=.5?'C – pass':f>=.35?'D – nearly there':'E – more revision needed';
+  var weak=Object.keys(byT).map(function(t){return [+t,byT[t][0]/byT[t][1],byT[t][1]];}).sort(function(a,b){return a[1]-b[1];}).filter(function(x){return x[1]<.6;}).slice(0,5);
+  var h='<div class="card" style="text-align:center"><div class="muted">'+esc(meta(id).name)+' mock exam</div><div class="big">'+sc+' / '+n+'</div><p><b>'+Math.round(100*f)+'%</b> · Grade '+grade+'</p></div>';
+  if(weak.length) h+='<div class="card"><b>📌 Revise these topics first</b>'+weak.map(function(w){return '<button class="row" onclick="show(\'topic\',[\''+id+'\','+w[0]+'])"><span class="grow">'+esc(s.topics[w[0]].t)+'<small>'+Math.round(100*w[1])+'% correct in this exam</small></span>›</button>';}).join('')+'</div>';
+  if(wrong.length) h+='<h2>Questions you got wrong</h2>'+wrong.map(function(w){ return '<div class="card"><div class="muted">Q'+(w.k+1)+'</div><div class="q"><b>'+w.q.q+'</b></div><p>❌ Your answer: '+(w.c==null?'<i>not answered</i>':w.q.o[w.c])+'<br>✅ Correct: <b>'+w.q.o[w.q.a]+'</b></p>'+(w.q.e?'<div class="explain">'+w.q.e+'</div>':'')+'</div>'; }).join('');
+  h+='<button class="btn wide" onclick="MK=null;show(\'mock\',\''+id+'\',true)">New mock exam</button><button class="btn ghost wide" onclick="MK=null;goBack()">Back</button>';
+  MK=null; $('view').innerHTML=h; window.scrollTo(0,0);
+}
+(function(){ var base=VIEWS.subject; VIEWS.subject=function(v,id){ base(v,id); var s=SUBJECTS[id]; if(!s) return;
+  var tab=load('tab_'+id,'t'); if(tab!=='t') return; var r=SC[id+'|mock'], pc=r?Math.round(100*r.best):null;
+  var b=document.createElement('div'); b.innerHTML='<button class="row" style="border-left:5px solid var(--gold)" onclick="MK=null;show(\'mock\',\''+id+'\')"><span style="font-size:22px">📝</span><span class="grow"><b>Mock exam – all topics</b><small>'+MOCKN+' questions · '+MOCKMIN+' minutes · auto-marked'+(pc!==null?' · best '+pc+'%':'')+'</small></span>›</button>';
+  var tabs=v.querySelector('.tabs'); if(tabs) tabs.parentNode.insertBefore(b.firstChild, tabs.nextSibling); }; })();

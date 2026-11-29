@@ -24,6 +24,9 @@ var STREAMS = {
   Arts:     {core:['eng','mat','geo','his','ict'], options:[]}
 };
 function addSubject(s){ SUBJECTS[s.id]=s; }
+// Extra notes/quiz added after the main content: {topicIndex: html} and {topicIndex: [quiz…]}
+function moreNotes(id,map){ var S=SUBJECTS[id]; if(!S) return; Object.keys(map).forEach(function(i){ var t=S.topics[+i]; if(t) t.notes=(t.notes||'')+'<div class="more"><h3>📘 More explanation and practice</h3>'+map[i]+'</div>'; }); }
+function moreQuiz(id,map){ var S=SUBJECTS[id]; if(!S) return; Object.keys(map).forEach(function(i){ var t=S.topics[+i]; if(t) t.quiz=(t.quiz||[]).concat(map[i]); }); }
 function setNotes(id,arr){ var S=SUBJECTS[id]; if(!S) return; arr.forEach(function(h,i){ if(h&&S.topics[i]) S.topics[i].notes=h; }); }
 
 // ---------- storage ----------

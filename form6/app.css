@@ -91,3 +91,7 @@ body.calcon #calcBtn{display:none}
 #calc .ckeys button.n{background:#e9edf3;color:#111;font-size:16px}#calc .ckeys button.eq{background:var(--gold);color:#111;font-weight:bold}
 #calc .ckeys button.d{background:#c0392b}#calc .ckeys button.on{background:var(--gold);color:#111}
 .row.strandq{background:#fff8e1}
+.opt.picked{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mnavs{display:flex;flex-wrap:wrap;gap:6px}.mnav{width:38px;height:34px;border-radius:8px;border:1px solid #ccd;background:#fff;font-weight:600}
+.mnav.done{background:#d9f2e1;border-color:#5bb879}.mnav.cur{outline:3px solid var(--gold)}
+.more{border-top:2px dashed #d9dfeb;margin-top:18px;padding-top:6px}.mist{background:#fdecea;border-left:4px solid var(--bad);padding:8px 10px;border-radius:8px;margin:8px 0}
