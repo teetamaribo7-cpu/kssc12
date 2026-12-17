@@ -230,7 +230,7 @@ VIEWS.leader = function(v){
   getJSON({action:'top'}, function(d,err){
     if(!d){ v.innerHTML='<div class="card">'+err+'</div>'; return; }
     var h='<div class="card"><table class="lb"><tr><th>#</th><th>Student</th><th>School</th><th>Avg %</th></tr>';
-    (d.top||[]).forEach(function(r,i){ h+='<tr><td>'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.school)+'</td><td><b>'+r.avg+'</b></td></tr>'; });
+    (d.top||[]).forEach(function(r,i){ h+='<tr><td>'+(i<3?['🥇','🥈','🥉'][i]:(i+1))+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.school)+'</td><td><b>'+esc(r.avg)+'</b></td></tr>'; });
     v.innerHTML=h+'</table><p class="muted" style="font-size:13px">Average quiz score (at least 5 quizzes). Updated live from all schools.</p></div>';
   });
 };
@@ -246,11 +246,11 @@ function loadSchool(){
   getJSON({action:'school', school:$('ts').value, pin:$('tp').value}, function(d,err){
     if(!d){ out.innerHTML='<div class="card">'+err+'</div>'; return; }
     if(!d.ok){ out.innerHTML='<div class="card">'+esc(d.error||'Wrong PIN')+'</div>'; return; }
-    var h='<div class="card"><b>'+esc(d.school)+'</b><br><span class="muted">'+d.students.length+' students · '+d.quizzes+' quizzes · average '+d.avg+'%</span></div>';
+    var h='<div class="card"><b>'+esc(d.school)+'</b><br><span class="muted">'+d.students.length+' students · '+esc(d.quizzes)+' quizzes · average '+esc(d.avg)+'%</span></div>';
     h+='<div class="card"><table class="lb"><tr><th>Student</th><th>Class</th><th>Quizzes</th><th>Avg %</th></tr>';
-    d.students.forEach(function(r){ h+='<tr><td>'+esc(r.name)+'</td><td>'+esc(r.cls)+'</td><td>'+r.n+'</td><td><b>'+r.avg+'</b></td></tr>'; });
+    d.students.forEach(function(r){ h+='<tr><td>'+esc(r.name)+'</td><td>'+esc(r.cls)+'</td><td>'+esc(r.n)+'</td><td><b>'+esc(r.avg)+'</b></td></tr>'; });
     h+='</table></div><div class="card"><b>By subject</b><table class="lb">';
-    d.subjects.forEach(function(r){ h+='<tr><td>'+esc(r.subject)+'</td><td>'+r.n+' quizzes</td><td><b>'+r.avg+'%</b></td></tr>'; });
+    d.subjects.forEach(function(r){ h+='<tr><td>'+esc(r.subject)+'</td><td>'+esc(r.n)+' quizzes</td><td><b>'+esc(r.avg)+'%</b></td></tr>'; });
     out.innerHTML=h+'</table></div>';
   });
 }
